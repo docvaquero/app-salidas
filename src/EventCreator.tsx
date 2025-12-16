@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from './supabaseClient'
 
 type EventCreatorProps = {
-  createdBy: string
+  createdBy?: string
 }
 
 export function EventCreator({ createdBy }: EventCreatorProps) {

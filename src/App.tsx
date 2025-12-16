@@ -37,6 +37,7 @@ type Event = {
   genres?: string[]
   category: string
   is_free: boolean
+  created_by?: string
   ticket_url?: string
   spotify_urls?: string[]
   instagram_urls?: string[]
@@ -145,7 +146,6 @@ const contentStyle = {
 // Paleta retro naranja-marrón
 const RETRO_ORANGE = '#FF6B00'
 const RETRO_DARK_ORANGE = '#D35400'
-const RETRO_BROWN = '#4A2C18'
 const DARK_BG = 'rgba(40, 20, 10, 0.92)'
 const PRIMARY_COLOR = RETRO_ORANGE // AGREGADO: para compatibilidad
 
@@ -1609,7 +1609,7 @@ function App() {
                         )}
 
                         {/* URLs de Spotify */}
-                        {event.spotify_urls && event.spotify_urls.length > 0 && (
+                        {event.spotify_urls?.length && event.spotify_urls.length > 0 && (
                           <div style={{ marginBottom: '12px' }}>
                             <p style={{ margin: '0 0 8px 0', fontWeight: 'bold', fontSize: '14px', color: '#333' }}>
                               🎧 Escuchá la música:
@@ -1633,14 +1633,14 @@ function App() {
                                   textAlign: 'center'
                                 }}
                               >
-                                🎧 Escuchar {event.spotify_urls.length > 1 ? `(${index + 1})` : ''}
+                                🎧 Escuchar {(event.spotify_urls?.length ?? 0) > 1 ? `(${index + 1})` : ''}
                               </a>
                             ))}
                           </div>
                         )}
 
                         {/* URLs de Instagram */}
-                        {event.instagram_urls && event.instagram_urls.length > 0 && (
+                        {event.instagram_urls?.length && event.instagram_urls.length > 0 && (
                           <div style={{ marginBottom: '12px' }}>
                             <p style={{ margin: '0 0 8px 0', fontWeight: 'bold', fontSize: '14px', color: '#333' }}>
                               📸 Seguí en Instagram:
@@ -1664,7 +1664,7 @@ function App() {
                                   textAlign: 'center'
                                 }}
                               >
-                                👤 Ver perfil {event.instagram_urls.length > 1 ? `(${index + 1})` : ''}
+                                👤 Ver perfil {(event.instagram_urls?.length ?? 0) > 1 ? `(${index + 1})` : ''}
                               </a>
                             ))}
                           </div>

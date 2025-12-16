@@ -21,7 +21,6 @@ type UserMessagesProps = {
 
 export function UserMessages({ userId, onClose }: UserMessagesProps) {
   const [messages, setMessages] = useState<AdminMessage[]>([])
-  const [showMessages, setShowMessages] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
 
   useEffect(() => {
@@ -98,19 +97,6 @@ export function UserMessages({ userId, onClose }: UserMessagesProps) {
         return 'ℹ️'
       default:
         return '📧'
-    }
-  }
-
-  const getMessageColor = (type: string) => {
-    switch (type) {
-      case 'rejection':
-        return '#f44336'
-      case 'warning':
-        return '#FF9800'
-      case 'info':
-        return '#2196F3'
-      default:
-        return '#666'
     }
   }
 

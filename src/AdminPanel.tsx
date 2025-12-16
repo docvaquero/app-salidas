@@ -19,6 +19,7 @@ type Event = {
   ticket_url?: string
   spotify_urls?: string[]
   instagram_urls?: string[]
+  is_approved?: boolean
 }
 
 type EventCreatorInfo = {
